@@ -8,8 +8,7 @@ export const profile = {
   intro:
     "I build AI-powered web apps and payment systems, from the first commit to production.",
   email: "sakshamarya015@gmail.com",
-  // Note: resume.pdf lists +91 87388 53746; this is the number given directly.
-  phone: { label: "+91 87388 57346", href: "tel:+918738857346" },
+  phone: { label: "+91 87388 53746", href: "tel:+918738853746" },
   github: { handle: "Sakshamebdev873", url: "https://github.com/Sakshamebdev873" },
   linkedin: { label: "LinkedIn", url: "https://www.linkedin.com/in/saksham-arya-b9a793330" },
   resumeUrl: "/resume.pdf",

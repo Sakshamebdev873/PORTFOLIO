@@ -43,7 +43,7 @@ export const work: Project[] = [
     kind: "Bitcoin micro-rewards",
     stack: "Lightning Network · Full stack",
     points: [
-      "Founding engineer for a Bitcoin micro-rewards platform, driving core architecture and full-stack implementation.",
+      "Founding engineer for a Bitcoin micro-rewards platform, driving core architecture and full-stack implementation. Now serves 1,000+ users.",
       "Integrated Bitcoin Lightning Network protocols for instant, low-latency microtransactions and automated Satoshi payouts.",
     ],
   },
@@ -84,7 +84,7 @@ export const experience = [
     role: "Full Stack Developer Intern",
     company: "Edvanta Technologies Pvt Limited",
     place: "Noida, Sector 62 (On-site)",
-    dates: "Jul 2025 – Sep 2025",
+    dates: "Jul 2025 – Oct 2025",
     points: [
       "Worked on Adobe Experience Manager (AEM) to support and run the migration of foreign websites.",
       "Collaborated with cross-functional teams on smooth data transitions and responsive design.",

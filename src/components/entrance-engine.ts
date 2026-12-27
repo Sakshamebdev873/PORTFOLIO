@@ -82,6 +82,7 @@ export function startEntrance(wordsText: string[]): () => void {
   // ---- Layout: measured once per size, never per frame ----
   let L: { vw: number; vh: number; slots: Rect[]; hero: Rect; center: Rect; center2: Rect; iruleOrigin: number; lineH: number } | null = null;
   function layout() {
+    stage!.hidden = false; // a hidden stage measures as 0; on replay it is still hidden from the last run
     const vw = window.innerWidth, vh = window.innerHeight;
     const F0 = Math.min(vw * 0.21, vh * 0.34);
     const slots: Rect[] = [];

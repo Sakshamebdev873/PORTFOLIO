@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { startEntrance } from "./entrance-engine";
 
-// The overlay and controls for the intro. The engine fills in the words and drives every frame.
+// The overlay and skip button for the intro; the replay buttons live in the page footer. The engine fills in the words and drives every frame.
 export default function Entrance({ words }: { words: string[] }) {
   useEffect(() => startEntrance(words), [words]);
 
@@ -18,12 +18,6 @@ export default function Entrance({ words }: { words: string[] }) {
       <div className="controls">
         <button id="skip" type="button" hidden>
           Skip intro
-        </button>
-        <button id="replay" type="button" hidden>
-          Replay intro
-        </button>
-        <button id="sound" type="button" className="primary" hidden>
-          Replay with sound
         </button>
       </div>
     </>

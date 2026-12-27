@@ -1,10 +1,12 @@
 // All site content lives here. Everything is taken from resume.pdf.
 
+export const siteUrl = "https://portfoliotest-two-chi.vercel.app";
+
 export const profile = {
   firstName: "Saksham",
   lastName: "Arya",
   location: "Lucknow, India",
-  status: "B.Tech CSE · Class of 2027",
+  status: "B.Tech CSE, class of 2027",
   intro:
     "I build AI-powered web apps and payment systems, from the first commit to production.",
   email: "sakshamarya015@gmail.com",
@@ -34,6 +36,7 @@ export type Project = {
   kind: string;
   stack: string;
   points: string[];
+  repo?: string;
 };
 
 export const work: Project[] = [
@@ -42,8 +45,8 @@ export const work: Project[] = [
     kind: "Bitcoin micro-rewards",
     stack: "Lightning Network · Full stack",
     points: [
-      "Founding engineer for a Bitcoin micro-rewards platform, driving core architecture and full-stack implementation. Now serves 1,000+ users.",
-      "Integrated Bitcoin Lightning Network protocols for instant, low-latency microtransactions and automated Satoshi payouts.",
+      "Founding engineer of a Bitcoin micro-rewards platform, owning core architecture and full-stack build. Now serves 1,000+ users.",
+      "Integrated the Bitcoin Lightning Network for instant, low-latency microtransactions and automated Satoshi payouts.",
     ],
   },
   {
@@ -51,20 +54,20 @@ export const work: Project[] = [
     kind: "Legal chatbot assistant",
     stack: "MERN · Gemini AI",
     points: [
-      "AI-powered legal chatbot that helps people with legal queries and personalized legal planning.",
-      "Generates legal documents such as FIR and RTI, runs interactive cyber law quizzes and gives chatbot-driven legal advice.",
-      "Responsive, user-friendly interface with a secure backend API for real-time assistance.",
+      "AI legal chatbot for legal queries and personalised legal planning, with secure backend APIs for real-time answers.",
+      "Generates legal documents (FIR, RTI) and runs interactive cyber-law quizzes.",
     ],
+    repo: "https://github.com/Sakshamebdev873/nayamitrrrrr",
   },
   {
     name: "Developer Mate",
     kind: "AI mentor for beginners",
     stack: "MERN · Gemini AI",
     points: [
-      "AI mentoring assistant that gives beginner developers coding guidance, well-being checks and problem-solving strategies.",
-      "Personalized prompt-based help, regular wellness assessments and curated solutions to common learning problems.",
-      "Secure chat interface with user session tracking and intelligent feedback.",
+      "AI mentor that gives beginners coding guidance and problem-solving strategies, and checks in on their well-being.",
+      "Secure chat with JWT sessions, per-user chat history and conversation memory.",
     ],
+    repo: "https://github.com/Sakshamebdev873/developer-mate",
   },
 ];
 
@@ -75,18 +78,41 @@ export const experience = [
     place: "Remote",
     dates: "Mar 2026 – May 2026",
     points: [
-      "Drove core architecture and full-stack implementation of a Bitcoin micro-rewards platform.",
-      "Integrated Lightning Network protocols for instant microtransactions and automated Satoshi payouts.",
+      "Owned core architecture and the full-stack build of a Bitcoin micro-rewards platform that now serves 1,000+ users.",
+      "Integrated the Lightning Network for instant microtransactions and automated Satoshi payouts.",
     ],
   },
   {
     role: "Full Stack Developer Intern",
     company: "Edvanta Technologies Pvt Limited",
-    place: "Noida, Sector 62 (On-site)",
+    place: "Noida (On-site)",
     dates: "Jul 2025 – Oct 2025",
     points: [
-      "Worked on Adobe Experience Manager (AEM) to support and run the migration of foreign websites.",
-      "Collaborated with cross-functional teams on smooth data transitions and responsive design.",
+      "Migrated international websites on Adobe Experience Manager (AEM) with cross-functional teams, keeping data and responsive layouts intact.",
+    ],
+  },
+];
+
+export const openSource = [
+  {
+    project: "OpenReynolds",
+    owner: "InviscidAI",
+    url: "https://github.com/InviscidAI/OpenReynolds",
+    about: "AI agent for CFD simulations on OpenFOAM · Python · 6 PRs merged",
+    dates: "Sep 2026 – Present",
+    points: [
+      { text: "Built the agent's tutorial and past-case retrieval: two corpus tiers, one search, provenance on every result; 2,300+ lines.", prs: [22] },
+      { text: "Fixed lost writes under concurrent appends to study-state records, plus NACA airfoil parsing and SPH CFL bugs.", prs: [254, 220, 293] },
+    ],
+  },
+  {
+    project: "AgentPhone MCP",
+    owner: "AgentPhone-AI",
+    url: "https://github.com/AgentPhone-AI/agentphone-mcp",
+    about: "MCP server giving AI agents phone numbers, SMS and calls · TypeScript · 1 PR merged",
+    dates: "Nov 2026 – Present",
+    points: [
+      { text: "Closed a path-traversal gap: empty, \".\" and \"..\" path IDs are rejected so tool calls can't reach other endpoints.", prs: [139] },
     ],
   },
 ];
@@ -101,17 +127,17 @@ export const education = {
 export const achievements = [{ title: "1st place, BrainBytes Hackathon", year: "2025" }];
 
 export const skills = [
-  { group: "Languages", items: ["Java", "JavaScript", "Python", "SQL", "NoSQL"] },
+  { group: "Languages", items: ["Java", "JavaScript", "TypeScript", "Python", "SQL", "NoSQL"] },
   {
     group: "Frameworks",
     items: [
       "React", "React Native", "Node.js", "Express", "FastAPI", "Django",
-      "MongoDB", "Supabase", "GSAP", "Framer Motion", "shadcn/ui", "daisyUI", "Bootstrap",
+      "MongoDB", "Supabase", "GSAP", "Framer Motion", "shadcn/ui",
     ],
   },
+  { group: "AI & agents", items: ["LLM agents", "RAG", "Model Context Protocol (MCP)"] },
   {
-    group: "Systems & deploy",
-    items: ["System design", "Docker", "Vercel", "Netlify", "Render", "Git", "GitHub"],
+    group: "Tools & deployment",
+    items: ["System design", "Docker", "Git", "GitHub", "Vercel", "Netlify", "Render", "VS Code", "Cursor"],
   },
-  { group: "Tools", items: ["VS Code", "Cursor", "Windsurf", "CodeSandbox"] },
 ];

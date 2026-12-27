@@ -96,6 +96,8 @@ export default function HalftoneBackground() {
       }
 
       ctx!.clearRect(0, 0, w, h);
+      // Strongest behind the name, then quieter so it never competes with the reading text
+      ctx!.globalAlpha = 0.8 - 0.4 * Math.min(1, window.scrollY / (h * 0.6));
       lists.forEach((pts, li) => {
         if (!pts.length) return;
         ctx!.fillStyle = styles[li];
@@ -116,7 +118,7 @@ export default function HalftoneBackground() {
     const onLeave = (e: MouseEvent) => { if (!e.relatedTarget) target.on = 0; };
     const onResize = () => { resize(); if (!running) draw(4); };
     const onScrollStill = () => { if (!running) draw(4); };
-    const onVisibility = () => (document.hidden ? stop() : start());
+    const onVisibility = () => { if (document.hidden) stop(); else if (!busy()) start(); };
 
     resize();
     const font = getComputedStyle(document.body).fontFamily || "Arial, sans-serif";

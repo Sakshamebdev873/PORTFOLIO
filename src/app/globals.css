@@ -25,6 +25,8 @@ html.entrance-playing, html.entrance-playing body { overflow: hidden; }
 a { color: var(--ink); }
 a:hover { color: var(--accent-ink); }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* These sit flush inside an overflow mask, which would clip an outside ring */
+summary:focus-visible, .mask h3 a:focus-visible, a.contact-mail:focus-visible { outline-offset: -2px; }
 .muted { color: var(--muted); }
 .small { font-size: 13px; }
 h2.label, h3.fact-title { margin: 0; }
@@ -46,13 +48,13 @@ html.bg-on .bg-halftone { opacity: 1; }
 }
 .wrap { max-width: 1440px; margin: 0 auto; padding-inline: clamp(0px, 4vw, 48px); }
 .mask { overflow: hidden; }
-.label { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.label { font-size: 18px; font-weight: 700; }
+.facts { font-size: 15px; font-weight: 500; line-height: 1.5; }
 
 /* Header */
 .top-in { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; align-items: center; padding-block: 22px; }
 .top-name { font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
-.top-meta { font-size: 14px; color: var(--muted); }
-.top-nav { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
+.top-nav { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; font-weight: 500; }
 .rule { height: 2px; background: var(--ink); transform-origin: left center; }
 .rule.thin { height: 1px; }
 
@@ -126,6 +128,7 @@ html.bg-on .bg-halftone { opacity: 1; }
 .exp-place { margin-top: 4px; font-size: 14px; color: var(--muted); }
 .exp ul { margin: 16px 0 0; padding-left: 20px; display: grid; gap: 8px; max-width: 72ch; font-size: 17px; line-height: 1.55; }
 .exp li::marker { color: var(--accent); }
+.pr { margin-left: 0.5em; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; text-underline-offset: 3px; }
 
 /* Background and toolkit */
 .block { margin-top: 112px; }
@@ -141,11 +144,10 @@ html.bg-on .bg-halftone { opacity: 1; }
 /* Contact */
 .contact { margin-top: 128px; display: flex; flex-direction: column; gap: 28px; }
 .contact-mask { padding-bottom: 0.12em; }
-.contact-mail { display: inline-block; font-size: clamp(30px, 6.4vw, 96px); font-weight: 800; font-stretch: 70%; line-height: 1; letter-spacing: -0.02em; text-decoration: none; overflow-wrap: anywhere; background: linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 4px no-repeat; padding-bottom: 6px; transition: color 0.2s; }
+.contact-mail { display: inline-block; font-size: clamp(20px, calc((92vw - 32px) / 10.8), 96px); font-weight: 800; font-stretch: 70%; line-height: 1; letter-spacing: -0.02em; text-decoration: none; overflow-wrap: anywhere; background: linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 4px no-repeat; padding-bottom: 0.14em; transition: color 0.2s; }
 .contact-mail:hover { color: var(--accent-ink); background-image: linear-gradient(var(--accent), var(--accent)); }
 .contact-mail .ch { display: inline-block; white-space: pre; }
 .contact-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px 28px; font-size: 15px; }
-.contact-foot .copy { margin-left: auto; }
 
 /* ---------- Scroll reveals (only once JS has marked the page ready) ---------- */
 html.reveal-ready [data-reveal="rise"] > * { transform: translateY(110%); }
@@ -165,25 +167,27 @@ html.reveal-ready [data-reveal="pop"].in .rv { transform: none; transition: tran
 html.reveal-ready [data-reveal="chars"] .ch { transform: translateY(105%); }
 html.reveal-ready [data-reveal="chars"].in .ch { transform: none; transition: transform 0.9s var(--out); transition-delay: calc(var(--i, 0) * 18ms + 180ms); }
 
-/* Entrance controls: float while the intro plays, then sit at the end of the page */
+/* Skip button: floats while the intro plays */
 .controls { position: fixed; z-index: 30; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .controls button { font-family: var(--face); font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--ink); background: var(--ground); color: var(--ink); cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
 .controls button:hover { background: var(--ink); color: var(--ground); }
 .controls button[hidden] { display: none; }
-/* After the intro: quiet text buttons, so the email stays the loudest thing at the end */
-html:not(.entrance-playing) .controls button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--muted); font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; }
-html:not(.entrance-playing) .controls button:hover { background: none; color: var(--accent-ink); }
-html:not(.entrance-playing) .controls { gap: 24px; }
-html:not(.entrance-playing) .controls {
-  position: relative;
-  z-index: 1;
-  justify-content: flex-start;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding-left: calc(max(16px, env(safe-area-inset-left, 0px)) + clamp(0px, 4vw, 48px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 0 48px;
-}
+
+/* Replay: the red square from the name is the button's icon, and turns into a play mark */
+.contact-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 28px; padding-top: 28px; border-top: 1px solid var(--line); }
+.replay { display: flex; }
+.replay button { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 20px; border: 1.5px solid var(--ink); background: var(--ground); color: var(--ink); font-family: var(--face); font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.replay button + button { margin-left: -1.5px; }
+.replay button[hidden] { display: none; }
+.replay button:hover { background: var(--ink); color: var(--ground); }
+.replay button:focus-visible { position: relative; z-index: 1; }
+.ico-play { width: 12px; height: 12px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transition: clip-path 0.35s var(--out); }
+.replay button:hover .ico-play, .replay button:focus-visible .ico-play { clip-path: polygon(0 0, 100% 50%, 100% 50%, 0 100%); }
+.ico-sound { display: inline-flex; align-items: center; gap: 2px; height: 14px; }
+.ico-sound i { width: 3px; height: 100%; background: currentColor; transform: scaleY(0.4); transition: transform 0.35s var(--out); }
+.ico-sound i:nth-child(2) { transform: scaleY(0.85); }
+.replay button:hover .ico-sound i { transform: scaleY(1); }
+.replay button:hover .ico-sound i:nth-child(2) { transform: scaleY(0.5); }
 
 /* Entrance overlay */
 #stage { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
@@ -202,8 +206,19 @@ html:not(.entrance-playing) .controls {
   .row .c-toggle { position: absolute; right: 0; top: 30px; width: 20px; }
   .row-body { padding-left: 0; }
   .c-type, .c-stack { flex-basis: 100%; }
-  .top-meta { order: 3; flex-basis: 100%; }
+  .top-nav { gap: 8px 20px; }
+  .side { flex-basis: 100%; }
+  .replay { width: 100%; }
+  .replay button { flex: 1 1 0; justify-content: center; padding: 0 12px; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-delay: 0ms !important; }
+}
+/* Print: show everything, including sections not scrolled to and closed project details */
+@media print {
+  html.entrance-pending .page, [data-later] { visibility: visible !important; }
+  html.reveal-ready [data-reveal], html.reveal-ready [data-reveal] > *, html.reveal-ready [data-reveal] .ch,
+  html.reveal-ready [data-reveal] .rv, html.reveal-ready [data-reveal] .exp-mark { transform: none !important; opacity: 1 !important; transition: none !important; }
+  .row-item::details-content { block-size: auto; content-visibility: visible; transition: none; }
+  .bg-halftone, #stage, .controls, .replay { display: none !important; }
 }

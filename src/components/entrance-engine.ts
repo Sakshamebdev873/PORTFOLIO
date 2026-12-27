@@ -189,7 +189,8 @@ export function startEntrance(wordsText: string[]): () => void {
     p.ip.style.transform = ty(inOff(t, 10 * B + 0.0625));
     p.whead.style.transform = ty(inOff(t, 11 * B));
     p.wcols.style.transform = ty(inOff(t, 11 * B + 0.0625));
-    rows.forEach((row, i) => { row.style.transform = ty(inOff(t, 11 * B + 0.125 + i * 0.0625)); });    if (done) animated.forEach((el) => { el.style.transform = ""; el.style.filter = ""; });
+    rows.forEach((row, i) => { row.style.transform = ty(inOff(t, 11 * B + 0.125 + i * 0.0625)); });
+    if (done) animated.forEach((el) => { el.style.transform = ""; el.style.filter = ""; });
   }
 
   // ---- Sound: synthesized on the beat grid, only after a click ----
@@ -247,7 +248,7 @@ export function startEntrance(wordsText: string[]): () => void {
   const controls = (isRunning: boolean) => { skipBtn!.hidden = !isRunning; replayBtn!.hidden = isRunning; soundBtn!.hidden = isRunning; };
   function frame(now: number) {
     const t = (now - start) / 1000;
-    if (t >= END) { finish(); return; }
+    if (t >= END) { stopAudio(); finish(); return; } // the last sound ends well before END
     seek(t);
     raf = requestAnimationFrame(frame);
   }
@@ -273,20 +274,26 @@ export function startEntrance(wordsText: string[]): () => void {
     controls(false);
   }
   const onSkip = () => { stopAudio(); finish(); };
-  const onReplay = () => play(false);
-  const onSound = () => play(true);
+  // The clicked button disappears while the intro plays, so hand keyboard focus to Skip.
+  const replay = (withSound: boolean) => { play(withSound); skipBtn.focus({ preventScroll: true }); };
+  const onReplay = () => replay(false);
+  const onSound = () => replay(true);
+  const onKey = (e: KeyboardEvent) => { if (running && e.key === "Escape") onSkip(); };
   const onResize = () => { if (!running) return; layout(); seek((performance.now() - start) / 1000); };
   skipBtn.addEventListener("click", onSkip);
   replayBtn.addEventListener("click", onReplay);
   soundBtn.addEventListener("click", onSound);
   window.addEventListener("resize", onResize);
+  window.addEventListener("keydown", onKey);
 
   // Lets you scrub the entrance from the browser console: __entranceSeek(2.4)
   const hook = window as unknown as { __entranceSeek?: (t: number) => void };
   hook.__entranceSeek = (t: number) => { onSkip(); seek(t); };
 
   const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-  if (reduce) {
+  // A link to a section (/#contact) should land there, not replay the intro and jump to the top.
+  const linked = window.location.hash.length > 1 && !!document.getElementById(window.location.hash.slice(1));
+  if (reduce || linked) {
     layout(); finish();
   } else {
     layout(); seek(-1);
@@ -302,6 +309,7 @@ export function startEntrance(wordsText: string[]): () => void {
     replayBtn.removeEventListener("click", onReplay);
     soundBtn.removeEventListener("click", onSound);
     window.removeEventListener("resize", onResize);
+    window.removeEventListener("keydown", onKey);
     layerA.replaceChildren(); layerB.replaceChildren(); fx.replaceChildren();
     root.classList.remove("entrance-playing", "entrance-pending");
   };
